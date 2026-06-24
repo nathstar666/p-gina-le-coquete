@@ -1,0 +1,183 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #e6f7e6, #c9e7c9);
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+
+/* Container */
+#container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+
+.img-circular {     /* Imagen en la barra */
+  width: 35px;       
+  border-radius: 50%; /* Circular */
+  object-fit: cover;  /* para que la imagen no se deforme */
+  float: right;
+  margin-left: 200px;
+}
+
+
+/* Menú */
+nav {
+  background-color: #388E3C;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+  margin: 15px;
+}
+
+nav ul form {
+  justify-content: center;
+}
+/*Barra Superior*/
+input[type="text"] {
+  width: 300px;   /* ancho*/
+  padding: 4px;   /* largo*/
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 14px;
+  margin-left: 15px;
+}
+
+nav ul li a:hover {
+  color: #d4f5d4;
+}
+
+/* Eto no lo entiendo */
+#main {
+  display: flex;
+  flex-wrap: wrap; /* Para que en pantallas pequeñas se acomode (Igual se desacomoda la barra, lol) */
+  padding: 20px;
+  gap: 20px;
+}
+
+/* Sección de presentación */
+.presentacion {
+  flex: 1 1 70%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+/* Al estilo pinteres*/
+.galeria {
+  column-count: 5;      
+  column-gap: 15px;      /* separación entre columnas */
+  width: 90%;
+  margin: 30px auto;
+}
+
+.galeria img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+.logo-medio {
+  width: 150px;       
+  margin: 0 auto 15px auto; /* centrado*/
+  display: block;
+  break-inside: avoid; /* evita que el logo se divida entre columnas */
+}
+
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 15px;  
+}
+
+.card img {
+  width: 100%;
+  display: block;
+  height: auto;
+  transition: 0.6s ease;
+}
+
+.card .info {
+  position: absolute;
+  top: 0;            /* empieza desde arriba */
+  left: 0;
+  right: 0;
+  bottom: 0;         /* llega hasta abajo */
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;     /* centramos el contenido */
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  padding: 20px;
+  text-align: center;
+}
+
+.card:hover img {
+  filter: brightness(70%);
+}
+
+.card:hover .info {
+  opacity: 1;
+}
+
+.card h1 {
+  font-size: 100%;
+  color: #ffe100;
+  margin-bottom: 15px;
+}
+
+
+/* Footer */
+footer {
+  background-color: #2e2e2e;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  #main {
+    flex-direction: column;
+  }
+
+  .presentacion {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  aside {
+    border-left: none;
+    border-top: 2px solid #dcecdc;
+  }
+}
